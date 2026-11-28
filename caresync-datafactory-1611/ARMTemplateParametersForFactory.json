@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "caresync-datafactory-1611"
+		},
+		"ls_AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://caresyncdatalake1611.dfs.core.windows.net/"
+		},
+		"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://caresync-keyvault-1611.vault.azure.net/"
+		},
+		"ls_PostgreSql1_properties_typeProperties_server": {
+			"value": "ep-frosty-term-bi07qb4i-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"ls_PostgreSql1_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"ls_PostgreSql1_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		}
+	}
+}
