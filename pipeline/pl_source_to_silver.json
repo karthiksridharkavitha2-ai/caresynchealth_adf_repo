@@ -61,7 +61,7 @@
 							"typeProperties": {
 								"variableName": "test-var",
 								"value": {
-									"value": "@item().value",
+									"value": "@item().table_id",
 									"type": "Expression"
 								}
 							}
@@ -72,12 +72,16 @@
 		],
 		"parameters": {
 			"source_system": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "neon_postgres"
 			}
 		},
 		"variables": {
 			"test-var": {
 				"type": "Integer"
+			},
+			"var": {
+				"type": "String"
 			}
 		},
 		"annotations": []
