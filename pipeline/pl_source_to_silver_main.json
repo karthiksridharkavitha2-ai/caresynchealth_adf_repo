@@ -1,5 +1,5 @@
 {
-	"name": "pl_source_to_silver",
+	"name": "pl_source_to_silver_main",
 	"properties": {
 		"activities": [
 			{
@@ -59,7 +59,7 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "test-var",
+								"variableName": "",
 								"value": {
 									"value": "@item().table_id",
 									"type": "Expression"

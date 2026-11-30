@@ -30,12 +30,34 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "current timestamp",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "timestamp_variable",
+					"value": {
+						"value": "@formatDateTime(utcNow(),'yyyy-MM-dd_hh_mm_ss')",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
 			"table_id": {
 				"type": "string",
 				"defaultValue": "1"
+			}
+		},
+		"variables": {
+			"timestamp_variable": {
+				"type": "String"
 			}
 		},
 		"annotations": []
