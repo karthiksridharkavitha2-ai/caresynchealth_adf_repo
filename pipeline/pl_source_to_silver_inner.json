@@ -225,9 +225,9 @@
 				"typeProperties": {
 					"scripts": [
 						{
-							"type": "Query",
+							"type": "NonQuery",
 							"text": {
-								"value": "UPDATE ctrl.audit_log\nSET STATUS ='SUCCESS',end_time = sysutcdatetime(),records_written = @{activity('bronze to silver').output.runOutput}\nWHERE adf_run_id = @{pipeline().parameters.adf_run_id} AND table_id = @{pipeline().parameters.table_id};",
+								"value": "UPDATE ctrl.audit_log\nSET STATUS ='SUCCESS',end_time = sysutcdatetime(),records_written = @{activity('bronze to silver').output.runOutput}\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id = @{pipeline().parameters.table_id};",
 								"type": "Expression"
 							}
 						}

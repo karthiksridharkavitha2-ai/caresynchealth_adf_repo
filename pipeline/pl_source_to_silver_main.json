@@ -48,7 +48,7 @@
 						"value": "@activity('read source table list').output.value",
 						"type": "Expression"
 					},
-					"isSequential": false,
+					"isSequential": true,
 					"activities": [
 						{
 							"name": "Execute_pl_source_to_silver_inner",
@@ -101,9 +101,9 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"type": "Query",
+										"type": "NonQuery",
 										"text": {
-											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time) VALUES\n(@{pipeline().parameters.adf_run_id},@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',sysutcdatetime())",
+											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time) VALUES\n('@{pipeline().parameters.adf_run_id}',@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',sysutcdatetime())",
 											"type": "Expression"
 										}
 									}
@@ -137,9 +137,9 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"type": "Query",
+										"type": "NonQuery",
 										"text": {
-											"value": "UPDATE ctrl.audit_log\nSET STATUS ='FAILED',end_time = sysutcdatetime()\nWHERE adf_run_id = @{pipeline().parameters.adf_run_id} AND table_id = @{item().table_id};",
+											"value": "UPDATE ctrl.audit_log\nSET STATUS ='FAILED',end_time = sysutcdatetime()\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id = @{item().table_id};",
 											"type": "Expression"
 										}
 									}
