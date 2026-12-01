@@ -28,7 +28,7 @@
 						"referenceName": "ds_AzureSqlTable1",
 						"type": "DatasetReference"
 					},
-					"firstRowOnly": false
+					"firstRowOnly": true
 				}
 			},
 			{
@@ -69,7 +69,7 @@
 									"referenceName": "pl_source_to_silver_inner",
 									"type": "PipelineReference"
 								},
-								"waitOnCompletion": true,
+								"waitOnCompletion": false,
 								"parameters": {
 									"table_id": {
 										"value": "@item().table_id",
