@@ -11,9 +11,25 @@
 			"type": "string",
 			"defaultValue": "https://caresyncdatalake1611.dfs.core.windows.net/"
 		},
+		"ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1130-073921-geoytti3"
+		},
 		"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
 			"type": "string",
 			"defaultValue": "https://caresync-keyvault-1611.vault.azure.net/"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "azuresqldb-server-caresync.database.windows.net"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "azuresqldb-caresync-metadata-tbl"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "rootsk"
 		},
 		"ls_PostgreSql1_properties_typeProperties_server": {
 			"type": "string",
@@ -59,6 +75,18 @@
 					},
 					"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
 						"value": "[parameters('ls_AzureKeyVault1_properties_typeProperties_baseUrl')]"
+					},
+					"ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('ls_AzureDatabricks1_properties_typeProperties_existingClusterId')]"
+					},
+					"ls_AzureSqlDatabase1_properties_typeProperties_server": {
+						"value": "[parameters('ls_AzureSqlDatabase1_properties_typeProperties_server')]"
+					},
+					"ls_AzureSqlDatabase1_properties_typeProperties_database": {
+						"value": "[parameters('ls_AzureSqlDatabase1_properties_typeProperties_database')]"
+					},
+					"ls_AzureSqlDatabase1_properties_typeProperties_userName": {
+						"value": "[parameters('ls_AzureSqlDatabase1_properties_typeProperties_userName')]"
 					},
 					"ls_PostgreSql1_properties_typeProperties_server": {
 						"value": "[parameters('ls_PostgreSql1_properties_typeProperties_server')]"

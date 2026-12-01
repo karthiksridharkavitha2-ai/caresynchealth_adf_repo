@@ -8,8 +8,20 @@
 		"ls_AzureDataLakeStorage1_properties_typeProperties_url": {
 			"value": "https://caresyncdatalake1611.dfs.core.windows.net/"
 		},
+		"ls_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"value": "1130-073921-geoytti3"
+		},
 		"ls_AzureKeyVault1_properties_typeProperties_baseUrl": {
 			"value": "https://caresync-keyvault-1611.vault.azure.net/"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "azuresqldb-server-caresync.database.windows.net"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "azuresqldb-caresync-metadata-tbl"
+		},
+		"ls_AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "rootsk"
 		},
 		"ls_PostgreSql1_properties_typeProperties_server": {
 			"value": "ep-frosty-term-bi07qb4i-pooler.c-5.ap-southeast-1.aws.neon.tech"
