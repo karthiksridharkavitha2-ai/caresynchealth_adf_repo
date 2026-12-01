@@ -55,7 +55,7 @@
 							"type": "ExecutePipeline",
 							"dependsOn": [
 								{
-									"activity": "insert_audit log",
+									"activity": "insert_IN_PROGRESS_status",
 									"dependencyConditions": [
 										"Succeeded"
 									]
@@ -64,7 +64,6 @@
 							"policy": {
 								"secureInput": false
 							},
-							"userProperties": [],
 							"typeProperties": {
 								"pipeline": {
 									"referenceName": "pl_source_to_silver_inner",
@@ -75,12 +74,16 @@
 									"table_id": {
 										"value": "@item().table_id",
 										"type": "Expression"
+									},
+									"adf_run_id": {
+										"value": "@pipeline().parameters.adf_run_id",
+										"type": "Expression"
 									}
 								}
 							}
 						},
 						{
-							"name": "insert_audit log",
+							"name": "insert_IN_PROGRESS_status",
 							"type": "Script",
 							"dependsOn": [],
 							"policy": {
@@ -101,6 +104,42 @@
 										"type": "Query",
 										"text": {
 											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time) VALUES\n(@{pipeline().parameters.adf_run_id},@{item().table_id},'SOURCE_TO_SILVER','IN_PROGRESS',sysutcdatetime())",
+											"type": "Expression"
+										}
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						},
+						{
+							"name": "update_failed_pl",
+							"type": "Script",
+							"dependsOn": [
+								{
+									"activity": "Execute_pl_source_to_silver_inner",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "ls_AzureSqlDatabase1",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "Query",
+										"text": {
+											"value": "UPDATE ctrl.audit_log\nSET STATUS ='FAILED',end_time = sysutcdatetime()\nWHERE adf_run_id = @{pipeline().parameters.adf_run_id} AND table_id = @{item().table_id};",
 											"type": "Expression"
 										}
 									}
