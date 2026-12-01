@@ -200,7 +200,7 @@
 				}
 			},
 			{
-				"name": "update_failed_pl",
+				"name": "update_audit_log_on_success",
 				"type": "Script",
 				"dependsOn": [
 					{
