@@ -708,11 +708,11 @@
 				"parameters": {
 					"source_system": {
 						"type": "string",
-						"defaultValue": "neon_postgres"
+						"defaultValue": "adls_csv"
 					},
 					"adf_run_id": {
 						"type": "string",
-						"defaultValue": "adf13"
+						"defaultValue": "adf14"
 					}
 				},
 				"variables": {
@@ -1543,7 +1543,10 @@
 							"value": "@dataset().folder",
 							"type": "Expression"
 						},
-						"fileSystem": "source"
+						"fileSystem": {
+							"value": "@dataset().container",
+							"type": "Expression"
+						}
 					}
 				}
 			},
