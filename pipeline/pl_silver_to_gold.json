@@ -48,7 +48,7 @@
 						"value": "@activity('read source table list').output.value",
 						"type": "Expression"
 					},
-					"isSequential": true,
+					"isSequential": false,
 					"activities": [
 						{
 							"name": "insert_IN_PROGRESS_status",
