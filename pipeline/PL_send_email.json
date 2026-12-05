@@ -158,7 +158,7 @@
 		"parameters": {
 			"adf_run_id": {
 				"type": "string",
-				"defaultValue": "5499ccab-ff69-4f96-88db-57d27e57eb66"
+				"defaultValue": "'5499ccab-ff69-4f96-88db-57d27e57eb66'"
 			}
 		},
 		"variables": {
