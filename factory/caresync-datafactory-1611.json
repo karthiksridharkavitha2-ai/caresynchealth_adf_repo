@@ -1,0 +1,12 @@
+{
+	"name": "caresync-datafactory-1611",
+	"properties": {
+		"globalParameters": {
+			"email_receipients": {
+				"type": "string",
+				"value": "karthiksridharkavitha2@gmail.com"
+			}
+		}
+	},
+	"location": "centralindia"
+}
