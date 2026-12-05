@@ -10,7 +10,7 @@
 				"type": "string",
 				"value": "DEV"
 			},
-			"logis_app_url": {
+			"logic_app_url": {
 				"type": "string",
 				"value": "https://prod-01.southindia.logic.azure.com:443/workflows/cb5eeb23012f490eb7ac16f0d627a6f1/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=-zKq9ew9VtvZ3xL7YkDv5GH2GupJGRokosNEjDRIHxk"
 			}
