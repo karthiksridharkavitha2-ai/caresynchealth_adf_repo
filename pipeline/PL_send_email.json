@@ -64,7 +64,7 @@
 				"typeProperties": {
 					"variableName": "subject_email_var",
 					"value": {
-						"value": "@{pipeline().globalParameters.dev} | @{if(greater(activity('count success status').output.firstRow.countt,0),'FAILED','SUCCESS') } | MASTER PIPELINE CARE SYNC",
+						"value": "@{pipeline().globalParameters.dev} | @{if(greater(activity('count success status').output.firstRow.countt,0),'FAILED','SUCCESS')} | MASTER PIPELINE CARE SYNC",
 						"type": "Expression"
 					}
 				}
@@ -109,7 +109,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "body_footer",
-					"value": "for any queries contact @abc123@gmail.com"
+					"value": "for any queries contact abc123@gmail.com"
 				}
 			},
 			{
